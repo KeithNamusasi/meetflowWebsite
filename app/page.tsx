@@ -1,103 +1,106 @@
-import Image from "next/image";
+import { ArrowRight, BriefcaseBusiness, Building2, Check, ClipboardCheck, Handshake, Headphones, Lightbulb, LockKeyhole, MessageSquareText, Mic2, Rocket, Sparkles, Target } from "lucide-react";
+import Link from "next/link";
+import { ProductPreview } from "@/components/product-preview";
+import { SectionHeading } from "@/components/section-heading";
+
+const painPoints = [
+  { icon: MessageSquareText, title: "Good context slips away", text: "Customer needs and important details get buried in recordings, notes, and busy inboxes." },
+  { icon: ClipboardCheck, title: "Follow-through takes effort", text: "Owners, promises, and next steps are easy to miss when everyone moves to the next meeting." },
+  { icon: Target, title: "Systems fall out of date", text: "CRM records rarely reflect the full conversation unless someone has time to update them." },
+];
+
+const capabilities = [
+  { icon: Mic2, title: "Meeting understanding", text: "A planned workflow for bringing recordings into one place and finding the details that matter." },
+  { icon: Sparkles, title: "Structured insights", text: "Designed to organize summaries, decisions, customer needs, commitments, and follow-ups." },
+  { icon: ClipboardCheck, title: "Review before action", text: "Suggested updates are intended to be checked and edited by a person before CRM sync." },
+];
+
+const steps = [
+  ["Bring it in", "Add a meeting recording to the workflow."],
+  ["Find the signal", "Conversation details are organized into useful context."],
+  ["Shape the follow-up", "Review suggested owners, dates, and CRM changes."],
+  ["Approve the update", "A person decides what is ready to move forward."],
+  ["Keep work moving", "Approved details can inform the next business step."],
+];
+
+const industries = [
+  [BriefcaseBusiness, "Sales teams"], [Lightbulb, "Consultants"], [Building2, "Real estate"],
+  [Headphones, "Customer success"], [Rocket, "Agencies"], [Handshake, "Business development"],
+];
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main id="main">
+      <section className="hero">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <span className="eyebrow"><i className="eyebrow-dot" />Meeting intelligence, with human oversight</span>
+            <h1>Turn every meeting into <span>meaningful business action.</span></h1>
+            <p>MeetFlow is being designed to turn meeting conversations into organized insights, customer commitments, and actionable follow-ups, with people reviewing every suggested CRM change.</p>
+            <div className="hero-actions">
+              <Link className="button button-primary" href="/early-access">Request early access <ArrowRight size={16} /></Link>
+              <Link className="button button-secondary" href="/product">Explore the product</Link>
+            </div>
+            <div className="honesty-note"><Check size={14} />MeetFlow is in development. This website shows the product direction, not a live transcription or CRM service.</div>
+          </div>
+          <ProductPreview />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      <section className="section section-white">
+        <div className="container">
+          <SectionHeading eyebrow="The overlooked work after a meeting" title="The conversation ends. The work doesn't." description="Every customer conversation creates context the business needs. But turning that context into dependable follow-through is still manual, fragmented work." />
+          <div className="problem-grid">
+            {painPoints.map(({ icon: Icon, title, text }) => <article className="editorial-item" key={title}><span className="editorial-icon"><Icon size={18} /></span><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHeading eyebrow="A clearer path from talk to action" title="Meeting context, made useful." description="MeetFlow's planned capabilities connect what was discussed with what needs to happen next, while keeping people responsible for the final call." />
+          <div className="feature-grid">
+            {capabilities.map(({ icon: Icon, title, text }) => <article className="feature-card" key={title}><span className="editorial-icon"><Icon size={18} /></span><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+          <div style={{ marginTop: 28 }}><Link className="button button-secondary" href="/product">See the planned product <ArrowRight size={15} /></Link></div>
+        </div>
+      </section>
+
+      <section className="section section-white">
+        <div className="container">
+          <SectionHeading eyebrow="The MeetFlow workflow" title="From recording to reviewed next step." description="A simple five-stage concept keeps the meeting connected to the business system, without taking judgment away from the team." centered />
+          <div className="workflow">
+            {steps.map(([title, text], index) => <article className="workflow-step" key={title}><span className="step-number">0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 34 }}><Link className="button button-secondary" href="/how-it-works">Explore each step <ArrowRight size={15} /></Link></div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHeading eyebrow="Built for conversation-led work" title="Useful wherever relationships move business forward." description="MeetFlow is being shaped around teams that rely on the details behind a conversation, not just the calendar invite." />
+          <div className="industry-list">{industries.map(([Icon, label]) => <div className="industry" key={label as string}><Icon size={16} />{label as string}</div>)}</div>
+          <div style={{ marginTop: 21 }}><Link className="button button-secondary" href="/solutions">Find your team&apos;s use case <ArrowRight size={15} /></Link></div>
+        </div>
+      </section>
+
+      <section className="section section-dark">
+        <div className="container trust-band">
+          <div><span className="eyebrow" style={{ color: "var(--cyan)" }}><i className="eyebrow-dot" style={{ background: "var(--cyan)" }} />People stay in control</span><h2>Helpful intelligence. Human decisions.</h2><p>MeetFlow&apos;s core product principle is review before sync. AI-generated insights and CRM changes are intended to be suggestions for a person to check, edit, and approve, not actions that happen behind the scenes.</p></div>
+          <div className="trust-points">
+            <div className="trust-point"><Check size={16} />Review and edit suggested updates before approval.</div>
+            <div className="trust-point"><Check size={16} />Choose which customer information moves forward.</div>
+            <div className="trust-point"><LockKeyhole size={16} />Security and privacy practices are being defined; no certifications or live integrations are claimed.</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-white">
+        <div className="container cta-band">
+          <div><h2>Help shape what comes next.</h2><p>We’re gathering interest from teams who want more reliable follow-through after meetings.</p></div>
+          <div className="cta-actions"><Link className="button button-primary" href="/early-access">Register your interest <ArrowRight size={15} /></Link><Link className="button button-secondary" href="/about">Meet MeetFlow</Link></div>
+        </div>
+      </section>
+    </main>
   );
 }

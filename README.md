@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MeetFlow
 
-## Getting Started
+Official marketing website for MeetFlow, a meeting intelligence product concept. The website presents the intended workflow and product direction; it does not connect to audio processing, an AI model, or a CRM.
 
-First, run the development server:
+## Run locally
+
+Requirements: Node.js 20 or later and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+- `/` - Product story, intended workflow, audience, and trust principles.
+- `/about` - Mission, vision, and product philosophy.
+- `/product` - Planned capabilities and conceptual product preview.
+- `/how-it-works` - Five intended workflow stages.
+- `/solutions` - Use cases for six business audiences.
+- `/security` - Intended privacy and security principles, with current limitations stated.
+- `/contact` - Contact form preview; no company contact channel has been published.
+- `/early-access` - Disabled registration form preview; no details are sent or stored.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before launch
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin. Until set, the app emits `noindex` metadata, disallows crawling in `robots.txt`, and returns an empty sitemap. Replace the value with the verified company domain before deployment.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact and early access forms are intentionally disabled because no submission service is connected. Do not enable them or advertise registrations as accepted until a secure backend and privacy notice are in place. Do not present conceptual UI as a live product, and do not claim AI transcription, CRM integrations, security certifications, customers, or business results that have not been implemented and verified.
