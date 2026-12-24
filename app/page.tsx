@@ -15,6 +15,12 @@ const capabilities = [
   { icon: ClipboardCheck, title: "Review before action", text: "Suggested updates are intended to be checked and edited by a person before CRM sync." },
 ];
 
+const aiHelp = [
+  { icon: Mic2, title: "Find the important details", text: "AI would help identify decisions, customer needs, promises, risks, and questions across a meeting instead of leaving them buried in a recording." },
+  { icon: Sparkles, title: "Turn conversation into structure", text: "It would draft a readable summary and organize useful details into owners, next steps, opportunities, and CRM-ready suggestions." },
+  { icon: ClipboardCheck, title: "Reduce manual follow-through", text: "By preparing the first draft of meeting notes and updates, AI would save routine work while people remain responsible for checking and approving what moves forward." },
+];
+
 const steps = [
   ["Bring it in", "Add a meeting recording to the workflow."],
   ["Find the signal", "Conversation details are organized into useful context."],
@@ -67,6 +73,15 @@ export default function Home() {
       </section>
 
       <section className="section section-white">
+        <div className="container">
+          <SectionHeading eyebrow="How AI helps" title="Do less manual sorting. Keep more useful context." description="AI is intended to handle the repetitive work between a meeting and the next action—then put the results in front of people for review." />
+          <div className="feature-grid">
+            {aiHelp.map(({ icon: Icon, title, text }) => <article className="feature-card" key={title}><span className="editorial-icon"><Icon size={18} /></span><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container">
           <SectionHeading eyebrow="The MeetFlow workflow" title="From recording to reviewed next step." description="A simple five-stage concept keeps the meeting connected to the business system, without taking judgment away from the team." centered />
           <div className="workflow">
